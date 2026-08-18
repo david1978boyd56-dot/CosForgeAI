@@ -1,0 +1,30 @@
+{
+  "name": "torso-measure-poc",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway validation prototype: one front-facing photo + height -> measured chest/waist width & depth.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "selftest": "node src/selftest_geometry.ts",
+    "stage1": ".venv-pose/bin/python python/pose_landmarks.py",
+    "stage3": ".venv-depth/bin/python python/depth_pro_run.py",
+    "stage2": "node --env-file-if-exists=.env src/stage02_sam3d.ts",
+    "stage4": "node --env-file-if-exists=.env src/stage04_measure.ts",
+    "probe": "node --env-file-if-exists=.env src/probe_glb.ts",
+    "validate": "node src/validate_photo.ts",
+    "all": "node --env-file-if-exists=.env src/run_all.ts",
+    "diff": "node src/diff.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fal-ai/client": "1.10.1",
+    "@gltf-transform/core": "4.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5"
+  }
+}
